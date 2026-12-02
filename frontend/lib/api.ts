@@ -1,6 +1,13 @@
 import { BookingStatus } from './constants';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+function normalizeApiBase(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+}
+
+const API_BASE = normalizeApiBase(
+  process.env.NEXT_PUBLIC_API_URL || 'https://aaradhya-setu.onrender.com/api'
+);
 
 export interface StatusHistoryEntry {
   status: BookingStatus;
