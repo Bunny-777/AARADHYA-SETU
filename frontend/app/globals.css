@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-charcoal font-body antialiased;
+  }
+}
+
+.saffron-header-glow {
+  background: radial-gradient(
+    ellipse 85% 90% at 30% 0%,
+    rgba(255, 240, 227, 0.9) 0%,
+    rgba(255, 248, 240, 0) 75%
+  );
+}
+
+@media (min-width: 768px) {
+  .saffron-header-glow {
+    background: radial-gradient(
+      ellipse 65% 90% at 25% 0%,
+      rgba(255, 240, 227, 0.9) 0%,
+      rgba(255, 248, 240, 0) 75%
+    );
+  }
+}

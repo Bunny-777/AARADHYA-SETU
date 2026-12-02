@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Puja Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#FFF8F0',
+        'pure-white': '#FFFFFF',
+        'card-border': '#F0E6DA',
+        'saffron': '#E8681A',
+        'saffron-hover': '#D45A10',
+        'saffron-btn': '#B84B00',
+        'saffron-btn-hover': '#993D00',
+        'saffron-tint': '#FFF0E3',
+        'saffron-text': '#A04100',
+        'charcoal': '#2A2F36',
+        'secondary-text': '#575E69',
+        'muted-text': '#6B7280',
+        'surface': '#FFF8F0',
+        'on-surface': '#2A2F36',
+        'surface-container': '#FFFFFF',
+        'on-surface-variant': '#575E69',
+        'outline': '#F0E6DA',
+        'outline-strong': '#E2D5C5',
+        'status-confirmed-bg': '#E8F0FE',
+        'status-confirmed-text': '#1D4ED8',
+        'status-started-bg': '#FEF3C7',
+        'status-started-text': '#B45309',
+        'status-completed-bg': '#DCFCE7',
+        'status-completed-text': '#15803D',
+        'status-video-bg': '#F3E8FF',
+        'status-video-text': '#7E22CE',
+        'whatsapp-green': '#15803D',
+        'whatsapp-tint': '#F0FDF4',
+        'whatsapp-border': '#BBF7D0',
+        'error-bg': '#FFEDEA',
+        'error-text': '#BA1A1A',
+        'error-border': '#F5C2BC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-cream text-charcoal font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-[240px] shrink-0 bg-pure-white border-r border-card-border min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-md bg-saffron-tint flex items-center justify-center text-saffron shrink-0">
+            <!-- Lotus / Diya Mark -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c1.8 2.4 2.5 4.6 2.5 6.5a2.5 2.5 0 1 1-5 0C9.5 7.6 10.2 5.4 12 3Z"></path>
+              <path d="M5 13c0 4 3.1 7 7 7s7-3 7-7c-2.2 0-4.2.9-5.5 2.4L12 17l-1.5-1.6C9.2 13.9 7.2 13 5 13Z"></path>
+              <path d="M8 20h8"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="font-headline text-title-lg text-charcoal leading-tight">Puja Flow</div>
+            <div class="font-label text-label-md text-secondary-text">Aaradhya Setu</div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-1.5">
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-saffron-tint text-saffron-text font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect>
+            </svg>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#bookings-section" class="flex items-center justify-between px-3.5 py-2.5 rounded-md text-secondary-text hover:bg-cream hover:text-charcoal font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>
+              </svg>
+              <span data-design-text-token="label-lg">Bookings</span>
+            </span>
+            <span class="font-label text-label-md text-secondary-text tabular-nums">14</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3.5 py-2.5 rounded-md text-secondary-text hover:bg-cream hover:text-charcoal font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+              </svg>
+              <span data-design-text-token="label-lg">Notifications</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-saffron" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Footer Identity -->
+      <div class="px-3 py-3 rounded-md bg-cream/70 border border-card-border">
+        <div class="font-label text-label-md text-charcoal">Admin Console</div>
+        <div class="font-body text-body-sm text-secondary-text">WhatsApp sync active</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+      <!-- Faint Saffron Glow Header -->
+      <header class="px-page-margin pt-gutter-xl pb-gutter-lg" style="background: radial-gradient(ellipse 65% 90% at 25% 0%, rgba(255, 240, 227, 0.9) 0%, rgba(255, 248, 240, 0) 75%);">
+        <div class="max-w-[1120px] mx-auto flex items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-charcoal" data-design-text-token="headline-lg">Namaste, Admin</h1>
+            <p class="font-body text-body-md text-secondary-text mt-1" data-design-text-token="body-md">Wednesday, 2 Dec 2026 · 14 active puja bookings</p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-saffron-btn hover:bg-saffron-btn-hover text-pure-white font-label text-label-lg transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-saffron/30 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="M12 5v14"></path>
+            </svg>
+            <span data-design-text-token="label-lg">New Booking</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="px-page-margin pb-gutter-xl">
+        <div class="max-w-[1120px] mx-auto flex flex-col gap-gutter-lg">
+          <!-- Row of 4 Stat Cards -->
+          <section aria-label="Workflow stage counts" class="grid grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Card 1: Booking Confirmed -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-pure-white border border-card-border rounded-lg p-gutter-lg shadow-[0_1px_3px_rgba(42,47,54,0.04),0_4px_12px_rgba(232,104,26,0.03)] flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-confirmed-bg text-status-confirmed-text font-label text-label-md whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status-confirmed-text" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Booking Confirmed</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-title text-headline-lg text-charcoal tabular-nums" data-design-text-token="headline-lg">4</p>
+                <p class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm">Scheduled &amp; awaiting start</p>
+              </div>
+            </article>
+
+            <!-- Card 2: Puja Started -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-pure-white border border-card-border rounded-lg p-gutter-lg shadow-[0_1px_3px_rgba(42,47,54,0.04),0_4px_12px_rgba(232,104,26,0.03)] flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <span data-component-id="badge-status-started" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-started-bg text-status-started-text font-label text-label-md whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status-started-text" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Puja Started</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-title text-headline-lg text-charcoal tabular-nums" data-design-text-token="headline-lg">3</p>
+                <p class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm">Rituals in progress now</p>
+              </div>
+            </article>
+
+            <!-- Card 3: Puja Completed -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-pure-white border border-card-border rounded-lg p-gutter-lg shadow-[0_1px_3px_rgba(42,47,54,0.04),0_4px_12px_rgba(232,104,26,0.03)] flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label text-label-md whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status-completed-text" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Puja Completed</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-title text-headline-lg text-charcoal tabular-nums" data-design-text-token="headline-lg">5</p>
+                <p class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm">Awaiting video upload</p>
+              </div>
+            </article>
+
+            <!-- Card 4: Video Available -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-pure-white border border-card-border rounded-lg p-gutter-lg shadow-[0_1px_3px_rgba(42,47,54,0.04),0_4px_12px_rgba(232,104,26,0.03)] flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <span data-component-id="badge-status-video" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-video-bg text-status-video-text font-label text-label-md whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-status-video-text" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Video Available</span>
+                </span>
+              </header>
+              <div>
+                <p class="font-title text-headline-lg text-charcoal tabular-nums" data-design-text-token="headline-lg">2</p>
+                <p class="font-body text-body-sm text-secondary-text mt-0.5" data-design-text-token="body-sm">Shared with devotees</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- Slim Horizontal Pipeline Strip -->
+          <section aria-label="Booking pipeline overview" class="bg-pure-white border border-card-border rounded-lg px-gutter-lg py-3.5 shadow-[0_1px_3px_rgba(42,47,54,0.04)] flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-label text-label-md text-secondary-text">Pipeline</span>
+            </div>
+            <div class="flex-1 grid grid-cols-4 items-center gap-gutter-md">
+              <div class="flex items-center justify-between gap-2 pr-4 border-r border-card-border">
+                <span class="flex items-center gap-2 font-body text-body-sm text-charcoal">
+                  <span class="w-2 h-2 rounded-full bg-status-confirmed-text"></span>
+                  Booking Confirmed
+                </span>
+                <span class="font-label text-label-md text-charcoal tabular-nums bg-cream px-2 py-0.5 rounded-full">4</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pr-4 border-r border-card-border">
+                <span class="flex items-center gap-2 font-body text-body-sm text-charcoal">
+                  <span class="w-2 h-2 rounded-full bg-status-started-text"></span>
+                  Puja Started
+                </span>
+                <span class="font-label text-label-md text-charcoal tabular-nums bg-cream px-2 py-0.5 rounded-full">3</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pr-4 border-r border-card-border">
+                <span class="flex items-center gap-2 font-body text-body-sm text-charcoal">
+                  <span class="w-2 h-2 rounded-full bg-status-completed-text"></span>
+                  Puja Completed
+                </span>
+                <span class="font-label text-label-md text-charcoal tabular-nums bg-cream px-2 py-0.5 rounded-full">5</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2 font-body text-body-sm text-charcoal">
+                  <span class="w-2 h-2 rounded-full bg-status-video-text"></span>
+                  Video Available
+                </span>
+                <span class="font-label text-label-md text-charcoal tabular-nums bg-cream px-2 py-0.5 rounded-full">2</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bookings Table Card -->
+          <section id="bookings-section" class="bg-pure-white border border-card-border rounded-lg shadow-[0_1px_3px_rgba(42,47,54,0.04),0_4px_12px_rgba(232,104,26,0.03)] overflow-hidden">
+            <!-- Toolbar -->
+            <div class="p-gutter-lg border-b border-card-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-3 flex-1 min-w-[280px] max-w-md">
+                <!-- Search -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+                  <span class="sr-only">Search bookings</span>
+                  <svg class="w-4 h-4 text-secondary-text absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                  <input id="booking-search" type="search" placeholder="Search by name, puja or booking ID" class="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-cream/60 border border-card-border text-body-md text-charcoal placeholder:text-secondary-text focus:bg-pure-white focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/20 transition-colors duration-state-change">
+                </label>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <!-- Status Filter -->
+                <select id="status-filter" aria-label="Filter by status" class="px-3.5 py-2.5 pr-9 rounded-md bg-pure-white border border-card-border text-body-md text-charcoal focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/20">
+                  <option value="all">All Statuses</option>
+                  <option value="Booking Confirmed">Booking Confirmed</option>
+                  <option value="Puja Started">Puja Started</option>
+                  <option value="Puja Completed">Puja Completed</option>
+                  <option value="Video Available">Video Available</option>
+                </select>
+
+                <!-- Sort Dropdown -->
+                <select id="sort-select" aria-label="Sort bookings" class="px-3.5 py-2.5 pr-9 rounded-md bg-pure-white border border-card-border text-body-md text-charcoal focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/20">
+                  <option value="date-desc">Sort: Date (Newest)</option>
+                  <option value="date-asc">Sort: Date (Oldest)</option>
+                  <option value="amount-desc">Sort: Amount (High–Low)</option>
+                  <option value="amount-asc">Sort: Amount (Low–High)</option>
+                </select>
+
+                <!-- State Preview Switcher (Loaded / Empty / Loading) -->
+                <div class="inline-flex items-center p-1 rounded-md bg-cream border border-card-border" role="group" aria-label="Table state preview">
+                  <button type="button" onclick="setViewState(&#39;loaded&#39;)" id="btn-state-loaded" class="px-2.5 py-1 rounded-sm font-label text-label-md bg-pure-white text-charcoal shadow-sm">List</button>
+                  <button type="button" onclick="setViewState(&#39;empty&#39;)" id="btn-state-empty" class="px-2.5 py-1 rounded-sm font-label text-label-md text-secondary-text hover:text-charcoal">Empty</button>
+                  <button type="button" onclick="setViewState(&#39;loading&#39;)" id="btn-state-loading" class="px-2.5 py-1 rounded-sm font-label text-label-md text-secondary-text hover:text-charcoal">Loading</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Loaded Table View -->
+            <div id="table-loaded-view" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-card-border bg-cream/40">
+                    <th scope="col" class="py-3.5 px-6 font-label text-label-md text-secondary-text">Booking ID</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text">Devotee</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text">Puja</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text">Date</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text text-right">Amount (₹)</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text">Status</th>
+                    <th scope="col" class="py-3.5 px-6 font-label text-label-md text-secondary-text text-right"><span class="sr-only">View</span></th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-tbody" class="divide-y divide-card-border">
+                  <tr class="booking-row hover:bg-saffron-tint/40 transition-colors duration-state-change cursor-pointer" data-search="AS-1001 Rahul Sharma Satyanarayan Puja" data-status="Puja Started">
+                    <td class="py-5 px-6 font-label text-label-lg text-charcoal tabular-nums">AS-1001</td>
+                    <td class="py-5 px-4">
+                      <div class="font-label text-label-lg text-charcoal">Rahul Sharma</div>
+                      <div class="font-body text-body-sm text-secondary-text tabular-nums">+91 98201 44120</div>
+                    </td>
+                    <td class="py-5 px-4 font-body text-body-md text-charcoal">Satyanarayan Puja</td>
+                    <td class="py-5 px-4 font-body text-body-md text-secondary-text tabular-nums">02 Dec 2026</td>
+                    <td class="py-5 px-4 font-label text-label-lg text-charcoal tabular-nums text-right">₹5,100</td>
+                    <td class="py-5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-started-bg text-status-started-text font-label text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-started-text" aria-hidden="true"></span>
+                        Puja Started
+                      </span>
+                    </td>
+                    <td class="py-5 px-6 text-right">
+                      <span class="inline-flex items-center gap-1 font-label text-label-md text-saffron-text">
+                        View
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="booking-row hover:bg-saffron-tint/40 transition-colors duration-state-change cursor-pointer" data-search="AS-1002 Priya Nair Rudrabhishek" data-status="Booking Confirmed">
+                    <td class="py-5 px-6 font-label text-label-lg text-charcoal tabular-nums">AS-1002</td>
+                    <td class="py-5 px-4">
+                      <div class="font-label text-label-lg text-charcoal">Priya Nair</div>
+                      <div class="font-body text-body-sm text-secondary-text tabular-nums">+91 98450 22918</div>
+                    </td>
+                    <td class="py-5 px-4 font-body text-body-md text-charcoal">Rudrabhishek</td>
+                    <td class="py-5 px-4 font-body text-body-md text-secondary-text tabular-nums">02 Dec 2026</td>
+                    <td class="py-5 px-4 font-label text-label-lg text-charcoal tabular-nums text-right">₹3,100</td>
+                    <td class="py-5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-confirmed-bg text-status-confirmed-text font-label text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-confirmed-text" aria-hidden="true"></span>
+                        Booking Confirmed
+                      </span>
+                    </td>
+                    <td class="py-5 px-6 text-right">
+                      <span class="inline-flex items-center gap-1 font-label text-label-md text-saffron-text">
+                        View
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="booking-row hover:bg-saffron-tint/40 transition-colors duration-state-change cursor-pointer" data-search="AS-1003 Amit Verma Griha Pravesh Puja" data-status="Puja Completed">
+                    <td class="py-5 px-6 font-label text-label-lg text-charcoal tabular-nums">AS-1003</td>
+                    <td class="py-5 px-4">
+                      <div class="font-label text-label-lg text-charcoal">Amit Verma</div>
+                      <div class="font-body text-body-sm text-secondary-text tabular-nums">+91 98112 77304</div>
+                    </td>
+                    <td class="py-5 px-4 font-body text-body-md text-charcoal">Griha Pravesh Puja</td>
+                    <td class="py-5 px-4 font-body text-body-md text-secondary-text tabular-nums">01 Dec 2026</td>
+                    <td class="py-5 px-4 font-label text-label-lg text-charcoal tabular-nums text-right">₹11,000</td>
+                    <td class="py-5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-completed-text" aria-hidden="true"></span>
+                        Puja Completed
+                      </span>
+                    </td>
+                    <td class="py-5 px-6 text-right">
+                      <span class="inline-flex items-center gap-1 font-label text-label-md text-saffron-text">
+                        View
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="booking-row hover:bg-saffron-tint/40 transition-colors duration-state-change cursor-pointer" data-search="AS-1004 Sunita Iyer Lakshmi Puja" data-status="Booking Confirmed">
+                    <td class="py-5 px-6 font-label text-label-lg text-charcoal tabular-nums">AS-1004</td>
+                    <td class="py-5 px-4">
+                      <div class="font-label text-label-lg text-charcoal">Sunita Iyer</div>
+                      <div class="font-body text-body-sm text-secondary-text tabular-nums">+91 98802 61540</div>
+                    </td>
+                    <td class="py-5 px-4 font-body text-body-md text-charcoal">Lakshmi Puja</td>
+                    <td class="py-5 px-4 font-body text-body-md text-secondary-text tabular-nums">01 Dec 2026</td>
+                    <td class="py-5 px-4 font-label text-label-lg text-charcoal tabular-nums text-right">₹2,100</td>
+                    <td class="py-5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-confirmed-bg text-status-confirmed-text font-label text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-confirmed-text" aria-hidden="true"></span>
+                        Booking Confirmed
+                      </span>
+                    </td>
+                    <td class="py-5 px-6 text-right">
+                      <span class="inline-flex items-center gap-1 font-label text-label-md text-saffron-text">
+                        View
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr class="booking-row hover:bg-saffron-tint/40 transition-colors duration-state-change cursor-pointer" data-search="AS-1005 Karan Mehta Maha Mrityunjaya Jaap" data-status="Video Available">
+                    <td class="py-5 px-6 font-label text-label-lg text-charcoal tabular-nums">AS-1005</td>
+                    <td class="py-5 px-4">
+                      <div class="font-label text-label-lg text-charcoal">Karan Mehta</div>
+                      <div class="font-body text-body-sm text-secondary-text tabular-nums">+91 98220 55891</div>
+                    </td>
+                    <td class="py-5 px-4 font-body text-body-md text-charcoal">Maha Mrityunjaya Jaap</td>
+                    <td class="py-5 px-4 font-body text-body-md text-secondary-text tabular-nums">30 Nov 2026</td>
+                    <td class="py-5 px-4 font-label text-label-lg text-charcoal tabular-nums text-right">₹7,500</td>
+                    <td class="py-5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-video-bg text-status-video-text font-label text-label-md whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-video-text" aria-hidden="true"></span>
+                        Video Available
+                      </span>
+                    </td>
+                    <td class="py-5 px-6 text-right">
+                      <span class="inline-flex items-center gap-1 font-label text-label-md text-saffron-text">
+                        View
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Pagination -->
+              <div class="px-6 py-4 border-t border-card-border flex items-center justify-between">
+                <p class="font-body text-body-sm text-secondary-text tabular-nums">Showing 1–5 of 14 bookings</p>
+                <nav aria-label="Pagination" class="inline-flex items-center gap-1.5">
+                  <button type="button" disabled class="px-3 py-1.5 rounded-md border border-card-border text-label-md text-muted-text cursor-not-allowed">Previous</button>
+                  <button type="button" aria-current="page" class="w-8 h-8 rounded-md bg-saffron-btn text-pure-white font-label text-label-md tabular-nums">1</button>
+                  <button type="button" class="w-8 h-8 rounded-md border border-card-border text-charcoal hover:bg-saffron-tint font-label text-label-md tabular-nums">2</button>
+                  <button type="button" class="w-8 h-8 rounded-md border border-card-border text-charcoal hover:bg-saffron-tint font-label text-label-md tabular-nums">3</button>
+                  <button type="button" class="px-3 py-1.5 rounded-md border border-card-border text-label-md text-charcoal hover:bg-saffron-tint">Next</button>
+                </nav>
+              </div>
+            </div>
+
+            <!-- Designed Empty State -->
+            <div id="table-empty-view" class="hidden py-16 px-6 text-center flex-col items-center justify-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-saffron-tint text-saffron flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </div>
+              <h3 class="font-title text-title-md text-charcoal mt-1">No bookings match your search</h3>
+              <p class="font-body text-body-md text-secondary-text max-w-sm mx-auto">Try clearing your status filter or searching by another devotee name, puja, or booking ID.</p>
+              <button type="button" onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-md border border-card-border bg-pure-white hover:bg-saffron-tint font-label text-label-md text-charcoal transition-colors duration-state-change">Reset filters</button>
+            </div>
+
+            <!-- Designed Loading Skeleton State -->
+            <div id="table-loading-view" class="hidden divide-y divide-card-border p-gutter-lg">
+              <div class="py-4 flex items-center justify-between gap-4 animate-pulse">
+                <div class="h-4 w-20 bg-cream rounded-sm"></div>
+                <div class="flex flex-col gap-2 w-40"><div class="h-4 w-28 bg-cream rounded-sm"></div><div class="h-3 w-24 bg-cream rounded-sm"></div></div>
+                <div class="h-4 w-32 bg-cream rounded-sm"></div>
+                <div class="h-4 w-24 bg-cream rounded-sm"></div>
+                <div class="h-4 w-16 bg-cream rounded-sm"></div>
+                <div class="h-6 w-28 bg-cream rounded-full"></div>
+              </div>
+              <div class="py-4 flex items-center justify-between gap-4 animate-pulse">
+                <div class="h-4 w-20 bg-cream rounded-sm"></div>
+                <div class="flex flex-col gap-2 w-40"><div class="h-4 w-32 bg-cream rounded-sm"></div><div class="h-3 w-24 bg-cream rounded-sm"></div></div>
+                <div class="h-4 w-28 bg-cream rounded-sm"></div>
+                <div class="h-4 w-24 bg-cream rounded-sm"></div>
+                <div class="h-4 w-16 bg-cream rounded-sm"></div>
+                <div class="h-6 w-28 bg-cream rounded-full"></div>
+              </div>
+              <div class="py-4 flex items-center justify-between gap-4 animate-pulse">
+                <div class="h-4 w-20 bg-cream rounded-sm"></div>
+                <div class="flex flex-col gap-2 w-40"><div class="h-4 w-24 bg-cream rounded-sm"></div><div class="h-3 w-24 bg-cream rounded-sm"></div></div>
+                <div class="h-4 w-36 bg-cream rounded-sm"></div>
+                <div class="h-4 w-24 bg-cream rounded-sm"></div>
+                <div class="h-4 w-16 bg-cream rounded-sm"></div>
+                <div class="h-6 w-28 bg-cream rounded-full"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const loadedView = document.getElementById('table-loaded-view');
+    const emptyView = document.getElementById('table-empty-view');
+    const loadingView = document.getElementById('table-loading-view');
+    const searchInput = document.getElementById('booking-search');
+    const statusFilter = document.getElementById('status-filter');
+
+    function setViewState(state) {
+      loadedView.classList.toggle('hidden', state !== 'loaded');
+      emptyView.classList.toggle('hidden', state !== 'empty');
+      emptyView.classList.toggle('flex', state === 'empty');
+      loadingView.classList.toggle('hidden', state !== 'loading');
+
+      ['loaded', 'empty', 'loading'].forEach((s) => {
+        const btn = document.getElementById('btn-state-' + s);
+        if (s === state) {
+          btn.classList.add('bg-pure-white', 'text-charcoal', 'shadow-sm');
+          btn.classList.remove('text-secondary-text');
+        } else {
+          btn.classList.remove('bg-pure-white', 'text-charcoal', 'shadow-sm');
+          btn.classList.add('text-secondary-text');
+        }
+      });
+    }
+
+    function filterRows() {
+      const q = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const rows = document.querySelectorAll('.booking-row');
+      let visible = 0;
+      rows.forEach((row) => {
+        const textMatch = !q || row.dataset.search.toLowerCase().includes(q);
+        const statusMatch = status === 'all' || row.dataset.status === status;
+        const show = textMatch && statusMatch;
+        row.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      setViewState(visible === 0 ? 'empty' : 'loaded');
+    }
+
+    function resetFilters() {
+      searchInput.value = '';
+      statusFilter.value = 'all';
+      filterRows();
+    }
+
+    searchInput.addEventListener('input', filterRows);
+    statusFilter.addEventListener('change', filterRows);
+  </script>
+
+
+</body></html>

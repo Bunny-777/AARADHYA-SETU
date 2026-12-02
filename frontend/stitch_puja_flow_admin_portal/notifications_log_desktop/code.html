@@ -1,0 +1,284 @@
+`<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications Log — Puja Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#FFF8F0',
+        'pure-white': '#FFFFFF',
+        'card-border': '#F0E6DA',
+        'saffron': '#E8681A',
+        'saffron-hover': '#D45A10',
+        'saffron-btn': '#B84B00',
+        'saffron-btn-hover': '#993D00',
+        'saffron-tint': '#FFF0E3',
+        'saffron-text': '#A04100',
+        'charcoal': '#2A2F36',
+        'secondary-text': '#575E69',
+        'muted-text': '#6B7280',
+        'surface': '#FFF8F0',
+        'on-surface': '#2A2F36',
+        'surface-container': '#FFFFFF',
+        'on-surface-variant': '#575E69',
+        'outline': '#F0E6DA',
+        'outline-strong': '#E2D5C5',
+        'status-confirmed-bg': '#E8F0FE',
+        'status-confirmed-text': '#1D4ED8',
+        'status-started-bg': '#FEF3C7',
+        'status-started-text': '#B45309',
+        'status-completed-bg': '#DCFCE7',
+        'status-completed-text': '#15803D',
+        'status-video-bg': '#F3E8FF',
+        'status-video-text': '#7E22CE',
+        'whatsapp-green': '#15803D',
+        'whatsapp-tint': '#F0FDF4',
+        'whatsapp-border': '#BBF7D0',
+        'error-bg': '#FFEDEA',
+        'error-text': '#BA1A1A',
+        'error-border': '#F5C2BC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-cream text-charcoal font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (verbatim shell) -->
+    <aside class="w-[240px] shrink-0 bg-pure-white border-r border-card-border min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-md bg-saffron-tint flex items-center justify-center text-saffron shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c1.8 2.4 2.5 4.6 2.5 6.5a2.5 2.5 0 1 1-5 0C9.5 7.6 10.2 5.4 12 3Z"></path>
+              <path d="M5 13c0 4 3.1 7 7 7s7-3 7-7c-2.2 0-4.2.9-5.5 2.4L12 17l-1.5-1.6C9.2 13.9 7.2 13 5 13Z"></path>
+              <path d="M8 20h8"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="font-headline text-title-lg text-charcoal leading-tight">Puja Flow</div>
+            <div class="font-label text-label-md text-secondary-text">Aaradhya Setu</div>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1.5">
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-secondary-text hover:bg-cream hover:text-charcoal font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3.5 py-2.5 rounded-md text-secondary-text hover:bg-cream hover:text-charcoal font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>
+              </svg>
+              <span>Bookings</span>
+            </span>
+            <span class="font-label text-label-md tabular-nums">14</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3.5 py-2.5 rounded-md bg-saffron-tint text-saffron-text font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+              </svg>
+              <span>Notifications</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-saffron" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-3 py-3 rounded-md bg-cream/70 border border-card-border">
+        <div class="font-label text-label-md text-charcoal">Admin Console</div>
+        <div class="font-body text-body-sm text-secondary-text">WhatsApp sync active</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+      <!-- Header with Faint Saffron Glow -->
+      <header class="px-page-margin pt-gutter-xl pb-gutter-lg" style="background: radial-gradient(ellipse 65% 90% at 25% 0%, rgba(255, 240, 227, 0.9) 0%, rgba(255, 248, 240, 0) 75%);">
+        <div class="max-w-[1120px] mx-auto">
+          <h1 class="font-headline text-headline-lg text-charcoal" data-design-text-token="headline-lg">Notifications Log</h1>
+          <p class="font-body text-body-md text-secondary-text mt-1">Automated WhatsApp updates sent to devotees across all puja stages</p>
+        </div>
+      </header>
+
+      <div class="px-page-margin pb-gutter-xl">
+        <div class="max-w-[1120px] mx-auto">
+          <section class="bg-pure-white border border-card-border rounded-lg shadow-[0_1px_3px_rgba(42,47,54,0.04),0_4px_12px_rgba(232,104,26,0.03)] overflow-hidden">
+            <!-- Search & Stage Filter Toolbar -->
+            <div class="p-gutter-lg border-b border-card-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <label class="relative flex items-center flex-1 min-w-[260px] max-w-md">
+                <span class="sr-only">Search notifications</span>
+                <svg class="w-4 h-4 text-secondary-text absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input id="notif-search" type="search" placeholder="Search by devotee, booking ID, or message" class="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-cream/60 border border-card-border text-body-md text-charcoal placeholder:text-secondary-text focus:bg-pure-white focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/20">
+              </label>
+
+              <select id="stage-filter" aria-label="Filter by stage" class="px-3.5 py-2.5 pr-9 rounded-md bg-pure-white border border-card-border text-body-md text-charcoal focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/20">
+                <option value="all">All Stages</option>
+                <option value="Booking Confirmed">Booking Confirmed</option>
+                <option value="Puja Started">Puja Started</option>
+                <option value="Puja Completed">Puja Completed</option>
+                <option value="Video Available">Video Available</option>
+              </select>
+            </div>
+
+            <!-- Notifications Table -->
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-card-border bg-cream/40">
+                  <th scope="col" class="py-3.5 px-6 font-label text-label-md text-secondary-text">Booking ID</th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text">Devotee</th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text">Message</th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-secondary-text">Stage</th>
+                  <th scope="col" class="py-3.5 px-6 font-label text-label-md text-secondary-text text-right">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-card-border">
+                <tr class="notif-row hover:bg-saffron-tint/30 transition-colors duration-state-change" data-stage="Puja Started">
+                  <td class="py-5 px-6 align-top">
+                    <a href="#" class="font-label text-label-lg text-saffron-text hover:underline tabular-nums">AS-1001</a>
+                  </td>
+                  <td class="py-5 px-4 align-top font-label text-label-lg text-charcoal whitespace-nowrap">Rahul Sharma</td>
+                  <td class="py-5 px-4 align-top max-w-md">
+                    <p class="msg-text font-body text-body-md text-charcoal line-clamp-1">Namaste Rahul Sharma, your Satyanarayan Puja (Booking AS-1001) has started. Please keep your phone handy.</p>
+                    <button type="button" onclick="toggleExpand(this)" class="font-label text-label-md text-saffron-text mt-1 hover:underline">Read more</button>
+                  </td>
+                  <td class="py-5 px-4 align-top">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-started-bg text-status-started-text font-label text-label-md whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-started-text" aria-hidden="true"></span>
+                      Puja Started
+                    </span>
+                  </td>
+                  <td class="py-5 px-6 align-top text-right font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">12 mins ago</td>
+                </tr>
+
+                <tr class="notif-row hover:bg-saffron-tint/30 transition-colors duration-state-change" data-stage="Video Available">
+                  <td class="py-5 px-6 align-top">
+                    <a href="#" class="font-label text-label-lg text-saffron-text hover:underline tabular-nums">AS-1005</a>
+                  </td>
+                  <td class="py-5 px-4 align-top font-label text-label-lg text-charcoal whitespace-nowrap">Karan Mehta</td>
+                  <td class="py-5 px-4 align-top max-w-md">
+                    <p class="msg-text font-body text-body-md text-charcoal line-clamp-1">Namaste Karan Mehta, the sacred video recording for your Maha Mrityunjaya Jaap (Booking AS-1005) is now available to view and download.</p>
+                    <button type="button" onclick="toggleExpand(this)" class="font-label text-label-md text-saffron-text mt-1 hover:underline">Read more</button>
+                  </td>
+                  <td class="py-5 px-4 align-top">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-video-bg text-status-video-text font-label text-label-md whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-video-text" aria-hidden="true"></span>
+                      Video Available
+                    </span>
+                  </td>
+                  <td class="py-5 px-6 align-top text-right font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">1 hour ago</td>
+                </tr>
+
+                <tr class="notif-row hover:bg-saffron-tint/30 transition-colors duration-state-change" data-stage="Puja Completed">
+                  <td class="py-5 px-6 align-top">
+                    <a href="#" class="font-label text-label-lg text-saffron-text hover:underline tabular-nums">AS-1003</a>
+                  </td>
+                  <td class="py-5 px-4 align-top font-label text-label-lg text-charcoal whitespace-nowrap">Amit Verma</td>
+                  <td class="py-5 px-4 align-top max-w-md">
+                    <p class="msg-text font-body text-body-md text-charcoal line-clamp-1">Namaste Amit Verma, your Griha Pravesh Puja (Booking AS-1003) has been completed with full Vedic rituals. We will share the video shortly.</p>
+                    <button type="button" onclick="toggleExpand(this)" class="font-label text-label-md text-saffron-text mt-1 hover:underline">Read more</button>
+                  </td>
+                  <td class="py-5 px-4 align-top">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label text-label-md whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-completed-text" aria-hidden="true"></span>
+                      Puja Completed
+                    </span>
+                  </td>
+                  <td class="py-5 px-6 align-top text-right font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">Yesterday, 4:30 PM</td>
+                </tr>
+
+                <tr class="notif-row hover:bg-saffron-tint/30 transition-colors duration-state-change" data-stage="Booking Confirmed">
+                  <td class="py-5 px-6 align-top">
+                    <a href="#" class="font-label text-label-lg text-saffron-text hover:underline tabular-nums">AS-1002</a>
+                  </td>
+                  <td class="py-5 px-4 align-top font-label text-label-lg text-charcoal whitespace-nowrap">Priya Nair</td>
+                  <td class="py-5 px-4 align-top max-w-md">
+                    <p class="msg-text font-body text-body-md text-charcoal line-clamp-1">Namaste Priya Nair, your Rudrabhishek (Booking AS-1002) is confirmed for 02 Dec 2026. Our panditji will reach out before the sankalp.</p>
+                    <button type="button" onclick="toggleExpand(this)" class="font-label text-label-md text-saffron-text mt-1 hover:underline">Read more</button>
+                  </td>
+                  <td class="py-5 px-4 align-top">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-confirmed-bg text-status-confirmed-text font-label text-label-md whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-confirmed-text" aria-hidden="true"></span>
+                      Booking Confirmed
+                    </span>
+                  </td>
+                  <td class="py-5 px-6 align-top text-right font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">01 Dec 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleExpand(btn) {
+      const p = btn.previousElementSibling;
+      const expanded = !p.classList.contains('line-clamp-1');
+      p.classList.toggle('line-clamp-1', expanded);
+      btn.textContent = expanded ? 'Read more' : 'Show less';
+    }
+  </script>
+
+
+</body></html>
